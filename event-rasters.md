@@ -3,7 +3,7 @@
 A GUI for visualizing the detailed responses of individual neurons. 
 
 ## How to run it
-First add the [spikes repository](https://github.com/cortex-lab/spikes) to your path, then execute "launchRasterViewer". Choose the folder that contains the downloaded data, then choose a session and a probe, and the raster viewer will load. 
+First add the [spikes repository](https://github.com/cortex-lab/spikes) to your path, then execute "launchRasterViewer" from this repository. Using the prompts, choose the folder that contains the downloaded data, then choose a session and a probe, and the raster viewer will load. 
 
 ## How to use it
 The viewer works best maximized on a screen with high resolution (e.g. 4k). 
