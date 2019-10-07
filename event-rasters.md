@@ -4,7 +4,13 @@ To run it, first add the [spikes repository](https://github.com/cortex-lab/spike
 
 The viewer works best maximized on a screen with high resolution (e.g. 4k). 
 
-
+The controls are as follows: 
+* up/down arrows to switch between clusters
+* left/right arrows to increase/decrease smoothing size
+* 'h' to hide/unhide behavioral icons on the rasters
+* t/r to increase/decrease raster tick sizes
+* 'c' to go to a particular cluster by number
+* click on anatomy at left to jump to cluster nearest there
 
 ![Rasters with events overlaid](https://github.com/nsteinme/steinmetz-et-al-2019/raw/master/images/evRasters1.PNG)
 
