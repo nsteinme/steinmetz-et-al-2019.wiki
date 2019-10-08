@@ -93,20 +93,26 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * **rawRow.npy** ```[integer] (nChannels)``` The row of the original data file that contained the data from this channel. 
    * **site.npy**  ```[integer] (nChannels)``` The site number, in within-probe numbering, of the channel (in practice for this dataset this always starts at zero and counts up to 383 on each probe so is equivalent to the channel number - but if switches had been used, the site number could have been different than the channel number). 
    * **sitePositions.npy**  ```[µm] (nChannels, 2)``` The x- and y-position of the site relative to the face of the probe (where the first column is across the face of the probe laterally and the second is the position along the length of the probe; the sites nearest the tip have second column=0). 
-* clusters.
-   * _phy_annotation.npy : 
-   * depths.npy : 
-   * originalIDs.npy : 
-   * peakChannel.npy : 
-   * probes.npy : 
-   * templateWaveformChans.npy : 
-   * templateWaveforms.npy : 
-   * waveformDuration.npy : 
-* probes. 
-   * description.tsv : 
-   * insertion.tsv : 
-   * rawFilename.tsv : 
-   * sitePositions.npy : 
+* **clusters.** A collection of spikes considered to arise from 
+   * **_phy_annotation.npy** : 
+   * **depths.npy** : 
+   * **originalIDs.npy** : 
+   * **peakChannel.npy** : 
+   * **probes.npy** : 
+   * **templateWaveformChans.npy** : 
+   * **templateWaveforms.npy** : 
+   * **waveformDuration.npy** : 
+* **probes.** A Neuropixels probe that was inserted in the brain during this session. 
+   * **description.tsv** ```(nProbes)``` Will always be 'Neuropixels Phase3A opt3' here. See neuropix.cortexlab.net for details about this nomenclature if required. 
+   * **insertion.tsv** ```(nProbes,6)``` comprising the elements below. See [the documentation here](https://github.com/cortex-lab/alyx-matlab/blob/master/alyxEphys/alyxLocationFromInsertion.m) for definitions of these.
+      * **entry_point_rl** ```(nProbes)``` 
+      * **entry_point_ap** ```(nProbes)``` 
+      * **vertical_angle** ```(nProbes)``` 
+      * **horizontal_angle** ```(nProbes)``` 
+      * **axial_angle** ```(nProbes)``` 
+      * **distance_advanced** ```(nProbes)``` 
+   * **rawFilename.tsv** ```(nProbes)``` The original filename of the recorded data, for reference.
+   * **sitePositions.npy** ```(nSites,2)``` The positions of sites on the probe. This can be ignored in favor of channels.sitePositions described above. (In principle this ought to be size (nProbes, nSites, 2), and should contain positions of all 960 sites on the probe - but it is irrelevant since this dataset only includes recordings from the deepest sites, and from all identical probes). 
 * **spikes.** Each element corresponds to one detected action potential. 
    * **amps.npy** ```[µV] (nSpikes)``` The peak-to-trough amplitude, obtained from the template and template-scaling amplitude returned by Kilosort (_not_ from the raw data). 
    * **clusters.npy** ```(nSpikes)``` The cluster number of the spike, 0-indexed, matching rows of the **clusters** object. 
