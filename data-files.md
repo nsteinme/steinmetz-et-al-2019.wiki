@@ -83,12 +83,16 @@ Here units (which are SI when applicable) are given in square brackets and file 
 
 ### Neural data
 
-* channels. 
-   * brainLocation.tsv : 
-   * probe.npy : 
-   * rawRow.npy : 
-   * site.npy : 
-   * sitePositions.npy : 
+* **channels.** A recorded electrophysiological signal that originated from a particular site on a Neuropixels probe.
+   * **brainLocation.tsv** ```(nChannels,4)``` comprising:
+      * **ccf_ap** ```[µm] (nChannels)``` The AP position in Allen Institute's Common Coordinate Framework.
+      * **ccf_dv** ```[µm] (nChannels)``` 
+      * **ccf_lr** ```[µm] (nChannels)```
+      * **allen_ontology** ```[enumerated string] (nChannels)``` The _acronym_ of the brain region determined to contain this channel in the Allen CCF. 
+   * **probe.npy** ```[integer] (nChannels)``` The index of the probe containing the channel (0-indexed). 
+   * **rawRow.npy** ```[integer] (nChannels)``` The row of the original data file that contained the data from this channel. 
+   * **site.npy**  ```[integer] (nChannels)``` The site number, in within-probe numbering, of the channel (in practice for this dataset this always starts at zero and counts up to 383 on each probe so is equivalent to the channel number - but if switches had been used, the site number could have been different than the channel number). 
+   * **sitePositions.npy**  ```[µm] (nChannels, 2)``` The x- and y-position of the site relative to the face of the probe (where the first column is across the face of the probe laterally and the second is the position along the length of the probe; the sites nearest the tip have second column=0). 
 * clusters.
    * _phy_annotation.npy : 
    * depths.npy : 
