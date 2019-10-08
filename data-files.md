@@ -27,21 +27,21 @@ Mj2 are video files in the Motion JPEG 2000 codec. In matlab they can be read wi
 Here units are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. 
 
 ### Behavioral data
-* eye. Features extracted from the video of the right eye. 
-   * area.npy : ```[arb. units] (nFrames)``` The area of the pupil extracted with DeepLabCut. Note that it is relatively very small during the discrimination task and during the passive replay because the three screens are medium-grey at this time and black elsewhere - so the much brighter overall luminance levels lead to relatively constricted pupils. 
-   * blink.npy : ```[logical] (nFrames)``` Times when a blink was detected, to be excluded from analysis. 
-   * timestamps.npy 
-   * xyPos.npy : ```[arb. units] (nFrames,2)``` The 2D position of the center of the pupil in the video frame. This is not registered to degrees visual angle, but could be used to detect saccades or other changes in eye position. 
-* face. Features extracted from the video of the frontal aspect of the subject, including the subject's face and forearms. 
-   * motionEnergy.npy : ```[arb. units] (nFrames)``` The integrated motion energy across the whole frame, i.e. ```sum( (thisFrame-lastFrame)^2 )```. Some smoothing is applied before this operation. 
-   * timestamps.npy
-* lickPiezo. Voltage values from a thin-film piezo connected to the lick spout, so that values are proportional to deflection of the spout and licks can be detected as peaks of the signal. 
-   * raw.npy : [V] (nSamples)
-   * timestamps.npy
-* licks.
-   * times.npy : 
-* spontaneous. 
-   * intervals.npy : 
+* **eye.** Features extracted from the video of the right eye. 
+   * **area.npy** : ```[arb. units] (nFrames)``` The area of the pupil extracted with DeepLabCut. Note that it is relatively very small during the discrimination task and during the passive replay because the three screens are medium-grey at this time and black elsewhere - so the much brighter overall luminance levels lead to relatively constricted pupils. 
+   * **blink.npy** : ```[logical] (nFrames)``` Times when a blink was detected, to be excluded from analysis. 
+   * **timestamps.npy** 
+   * **xyPos.npy** : ```[arb. units] (nFrames,2)``` The 2D position of the center of the pupil in the video frame. This is not registered to degrees visual angle, but could be used to detect saccades or other changes in eye position. 
+* **face.** Features extracted from the video of the frontal aspect of the subject, including the subject's face and forearms. 
+   * **motionEnergy.npy** : ```[arb. units] (nFrames)``` The integrated motion energy across the whole frame, i.e. ```sum( (thisFrame-lastFrame)^2 )```. Some smoothing is applied before this operation. 
+   * **timestamps.npy**
+* **lickPiezo.** Voltage values from a thin-film piezo connected to the lick spout, so that values are proportional to deflection of the spout and licks can be detected as peaks of the signal. 
+   * **raw.npy** : ```[V] (nSamples)```
+   * **timestamps.npy**
+* **licks.** Extracted times of licks, from the lickPiezo signal. 
+   * **times.npy** ```(nLicks)```
+* **spontaneous.** Intervals of sufficient duration when nothing else is going on (no task or stimulus presentation) 
+   * **intervals.npy** ```(nSpontaneousIntervals, 2)```
 * wheel.
    * position.npy : 
    * timestamps.npy : 
