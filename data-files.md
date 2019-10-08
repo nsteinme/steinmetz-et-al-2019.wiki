@@ -103,10 +103,10 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * insertion.tsv : 
    * rawFilename.tsv : 
    * sitePositions.npy : 
-* spikes.
-   * amps.npy : 
-   * clusters.npy : 
-   * depths.npy : 
-   * times.npy : 
+* **spikes.** Each element corresponds to one detected action potential. 
+   * **amps.npy** ```(nSpikes)```
+   * **clusters.npy** ```(nSpikes)``` The cluster number of the spike, 0-indexed, matching rows of the **clusters** object. 
+   * **depths.npy** ```(nSpikes)``` 
+   * **times.npy** ```(nSpikes)```
 
 
