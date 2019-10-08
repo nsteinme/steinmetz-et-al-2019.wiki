@@ -24,7 +24,7 @@ Mj2 are video files in the Motion JPEG 2000 codec. In matlab they can be read wi
 
 ## File contents
 
-Here units are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. 
+Here units (which are SI when applicable) are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. 
 
 ### Behavioral data
 * **eye.** Features extracted from the video of the right eye. 
@@ -46,23 +46,23 @@ Here units are given in square brackets and file sizes in parentheses, e.g. ```[
    * **position.npy** : ```[encoder ticks] (nSamples)``` The wheel has radius 31 mm and 1440 ticks per revolution, so multiply by ```2*pi*r/tpr```=0.135 to convert to millimeters. Positive velocity (increasing numbers) correspond to clockwise turns (if looking at the wheel from behind the mouse), i.e. turns that are in the correct direction for stimuli presented to the left. Likewise negative velocity corresponds to right choices. 
    * **timestamps.npy** 
 * **wheelMoves.** Detected wheel movements
-   * **type.npy** ```[enumerated type] (nDetectedMoves)``` : 0 for 'flinches' or otherwise unclassified movements, 1 for left/clockwise turns, 2 for right/counter-clockwise turns (where again "left" means "would be the correct direction for a stimulus presented on the left). 
+   * **type.npy** ```[enumerated type] (nDetectedMoves)``` 0 for 'flinches' or otherwise unclassified movements, 1 for left/clockwise turns, 2 for right/counter-clockwise turns (where again "left" means "would be the correct direction for a stimulus presented on the left). A detected movement is counted as 'left' or 'right' only if it was sufficient amplitude that it would have registered a correct response (and possibly did), within a minimum amount of time from the start of the movement. Movements failing those criteria are flinch/unclassified type. 
    * **intervals.npy** ```(nDetectedMoves, 2)```
 
 
 ### Visual discrimination task
-* trials.
-   * feedbackType.npy : 
-   * feedback_times.npy : 
-   * goCue_times.npy : 
-   * included.npy : 
-   * intervals.npy : 
-   * repNum.npy : 
-   * response_choice.npy : 
-   * response_times.npy : 
-   * visualStim_contrastLeft.npy : 
-   * visualStim_contrastRight.npy : 
-   * visualStim_times.npy : 
+* **trials.** A behavioral trial, as described in the manuscript. All times are relative to the same time base as every other time in the dataset, _not_ to the start of the trial.
+   * **feedbackType.npy** ```[enumerated type] (nTrials)``` -1 for negative feedback (white noise burst); +1 for positive feedback (water reward delivery). 
+   * **feedback_times.npy** ```(nTrials)```
+   * **goCue_times.npy** ```(nTrials)``` The 'goCue' is referred to as the 'auditory tone cue' in the manuscript. 
+   * **included.npy** ```[logical] (nTrials)``` Importantly, while this variable gives inclusion criteria according to the definition of disengagement (see manuscript Methods), it does not give inclusion criteria based on the time of response, as used for most analyses in the paper. 
+   * repNum.npy ```[integer] (nTrials)``` Trials are repeated if they are "easy" trials (high contrast stimuli with large difference between the two sides, or the blank screen condition) and this keeps track of how many times the current trial's condition has been repeated.
+   * response_choice.npy ```[enumerated type] (nTrials)``` The response registered at the end of the trial, which determines the feedback according to the contrast condition. Note that in a small percentage of cases (~4%, see manuscript Methods) the initial wheel turn was in the opposite direction. -1 for Right choice (i.e. correct when stimuli are on the right); +1 for left choice; 0 for Nogo choice. 
+   * response_times.npy ``` (nTrials)``` 
+   * visualStim_contrastLeft.npy ``` (nTrials)``` 
+   * visualStim_contrastRight.npy ``` (nTrials)``` 
+   * visualStim_times.npy ``` (nTrials)``` 
+   * intervals.npy ```(nTrials,2)``` 
 
 ### Receptive field mapping task 
 * sparseNoise.
