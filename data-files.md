@@ -1,23 +1,48 @@
-## Data format and notes about files
+## Data format and general notes about files
 
-Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). 
+### Extraction
+If you downloaded the files as one big zip file, you will extract that zip file to get "allData.tar", extract that tar file to get individual .tar files for each recording, and then extract each of these. It is convenient to do this last step using WinRAR in Windows by selecting all, right-clicking on one of them, and choosing "extract each to separate folder". 
 
-## Behavioral data
-* lickPiezo.
-   * raw.npy : 
-   * timestamps.npy : 
-* licks.
-   * times.npy : 
-* spontaneous. 
-   * intervals.npy : 
+### File naming
+Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So "spikes.times" and "spikes.clusters" give two properties of the "spikes" object, and each have one entry for each spike. 
+
+### Files about timing
+The only files with special content relate to timing: ```.times```, ```.intervals```, and ```.timestamps```. These contain:
+* ```.times```: a length-```n``` vector of time values in seconds
+* ```.intervals```: an (```n``` x 2) array of start and end times in seconds
+* ```.timestamps```: an (```m``` x 2) array where the first column gives sample numbers or frame numbers at which timestamps are known, and the second column gives the timestamps of those samples. It is understood that time times of any unspecified samples should be linearly interpolated between those given. Thus the simplest such file, for an evenly sampled object, has ```m```=2, and the first column is ```[1 n]```, and the second column is ```[firstSampleTime lastSampleTime]```.   
+
+### File formats and how to load
+The file formats are 'npy', 'tsv', or 'mj2'. 
+
+Npy refers to numpy files, which can be natively loaded in python, or loaded using "readNPY" from the [npy-matlab](https://github.com/kwikteam/npy-matlab) repository in Matlab. 
+
+Tsv are tab-separated value text files with a header row, and can be read with any text file reader (like vim or notepad) or loaded with standard commands, for example in matlab: 
+```>> t = readtable('probes.rawFilename.tsv', 'FileType', 'text', 'Delimiter', '\t')```.  
+
+Mj2 are video files in the Motion JPEG 2000 codec. In matlab they can be read with ```VideoReader```. 
+
+## File contents
+
+Here units are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. 
+
+### Behavioral data
 * wheel.
    * position.npy : 
    * timestamps.npy : 
 * wheelMoves.
    * intervals.npy : 
-   * type.npy : 
+   * type.npy (nDetectedMoves) : -1 for left, 0 
+* lickPiezo. Voltage values from a thin-film piezo connected to the lick spout, so that values are proportional to deflection of the spout and licks can be detected as peaks of the signal. 
+   * raw.npy : [V] (nSamples)
+   * timestamps.npy
+* licks.
+   * times.npy : 
+* spontaneous. 
+   * intervals.npy : 
 
-## Visual discrimination task
+
+### Visual discrimination task
 * trials.
    * feedbackType.npy : 
    * feedback_times.npy : 
@@ -31,12 +56,12 @@ Files are named using the "ALF" naming convention, which you can read about in d
    * visualStim_contrastRight.npy : 
    * visualStim_times.npy : 
 
-## Receptive field mapping task 
+### Receptive field mapping task 
 * sparseNoise.
    * positions.npy : 
    * times.npy : 
 
-## Passive stimulus replay task
+### Passive stimulus replay task
 * passiveBeeps. 
    * times.npy : 
 * passiveValveClick. 
@@ -48,7 +73,7 @@ Files are named using the "ALF" naming convention, which you can read about in d
 * passiveWhiteNoise. : 
    * times.npy : 
 
-## Neural data
+### Neural data
 
 * channels. 
    * brainLocation.tsv : 
