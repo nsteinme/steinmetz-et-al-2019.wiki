@@ -1,7 +1,7 @@
 ## Data format and general notes about files
 
 ### Extraction
-If you downloaded the files as one big zip file, you will extract that zip file to get "allData.tar", extract that tar file to get individual .tar files for each recording, and then extract each of these. It is convenient to do this last step using WinRAR in Windows by selecting all, right-clicking on one of them, and choosing "extract each to separate folder". 
+If you downloaded the files as one big zip file from figshare, you will extract that zip file to get "allData.tar", extract that tar file to get individual .tar files for each recording, and then extract each of these. It is convenient to do this last step using WinRAR in Windows by selecting all, right-clicking on one of them, and choosing "extract each to separate folder". 
 
 ### File naming
 Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So ```spikes.times``` and ```spikes.clusters``` give two properties of the ```spikes``` object, and each have one entry for each spike. In rare cases an underscore in the property name is used to indicate a sub-property, e.g. ```trials.visualStim_contrastLeft```.
@@ -104,9 +104,9 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * rawFilename.tsv : 
    * sitePositions.npy : 
 * **spikes.** Each element corresponds to one detected action potential. 
-   * **amps.npy** ```(nSpikes)```
+   * **amps.npy** ```[µV] (nSpikes)``` The peak-to-trough amplitude, obtained from the template and template-scaling amplitude returned by Kilosort (_not_ from the raw data). 
    * **clusters.npy** ```(nSpikes)``` The cluster number of the spike, 0-indexed, matching rows of the **clusters** object. 
-   * **depths.npy** ```(nSpikes)``` 
+   * **depths.npy** ```[µm] (nSpikes)``` The position of the center of mass of the spike on the probe, determined from the principal component features returned by Kilosort. The deepest channel on the probe is depth=0, and the most superficial is depth=3820. 
    * **times.npy** ```(nSpikes)```
 
 
