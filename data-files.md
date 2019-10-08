@@ -4,7 +4,7 @@
 If you downloaded the files as one big zip file, you will extract that zip file to get "allData.tar", extract that tar file to get individual .tar files for each recording, and then extract each of these. It is convenient to do this last step using WinRAR in Windows by selecting all, right-clicking on one of them, and choosing "extract each to separate folder". 
 
 ### File naming
-Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So "spikes.times" and "spikes.clusters" give two properties of the "spikes" object, and each have one entry for each spike. 
+Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So ```spikes.times``` and ```spikes.clusters``` give two properties of the "spikes" object, and each have one entry for each spike. In rare cases an underscore in the property name is used to indicate a sub-property, e.g. ```trials.visualStim_contrastLeft```.
 
 ### Files about timing
 The only files with special content relate to timing: ```.times```, ```.intervals```, and ```.timestamps```. These contain:
@@ -56,13 +56,13 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * **feedback_times.npy** ```(nTrials)```
    * **goCue_times.npy** ```(nTrials)``` The 'goCue' is referred to as the 'auditory tone cue' in the manuscript. 
    * **included.npy** ```[logical] (nTrials)``` Importantly, while this variable gives inclusion criteria according to the definition of disengagement (see manuscript Methods), it does not give inclusion criteria based on the time of response, as used for most analyses in the paper. 
-   * repNum.npy ```[integer] (nTrials)``` Trials are repeated if they are "easy" trials (high contrast stimuli with large difference between the two sides, or the blank screen condition) and this keeps track of how many times the current trial's condition has been repeated.
-   * response_choice.npy ```[enumerated type] (nTrials)``` The response registered at the end of the trial, which determines the feedback according to the contrast condition. Note that in a small percentage of cases (~4%, see manuscript Methods) the initial wheel turn was in the opposite direction. -1 for Right choice (i.e. correct when stimuli are on the right); +1 for left choice; 0 for Nogo choice. 
-   * response_times.npy ``` (nTrials)``` 
-   * visualStim_contrastLeft.npy ``` (nTrials)``` 
-   * visualStim_contrastRight.npy ``` (nTrials)``` 
-   * visualStim_times.npy ``` (nTrials)``` 
-   * intervals.npy ```(nTrials,2)``` 
+   * **repNum.npy** ```[integer] (nTrials)``` Trials are repeated if they are "easy" trials (high contrast stimuli with large difference between the two sides, or the blank screen condition) and this keeps track of how many times the current trial's condition has been repeated.
+   * **response_choice.npy** ```[enumerated type] (nTrials)``` The response registered at the end of the trial, which determines the feedback according to the contrast condition. Note that in a small percentage of cases (~4%, see manuscript Methods) the initial wheel turn was in the opposite direction. -1 for Right choice (i.e. correct when stimuli are on the right); +1 for left choice; 0 for Nogo choice. 
+   * **response_times.npy** ``` (nTrials)``` 
+   * **visualStim_contrastLeft.npy** ```[proportion contrast] (nTrials)``` A value of 0.5 means 50% contrast. 0 is a blank screen: no change to any pixel values on that side (completely undetectable).
+   * **visualStim_contrastRight.npy** ```[proportion contrast] (nTrials)``` 
+   * **visualStim_times.npy** ```(nTrials)``` 
+   * **intervals.npy** ```(nTrials,2)``` 
 
 ### Receptive field mapping task 
 * sparseNoise.
