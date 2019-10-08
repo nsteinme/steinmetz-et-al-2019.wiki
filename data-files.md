@@ -93,15 +93,15 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * **rawRow.npy** ```[integer] (nChannels)``` The row of the original data file that contained the data from this channel. 
    * **site.npy**  ```[integer] (nChannels)``` The site number, in within-probe numbering, of the channel (in practice for this dataset this always starts at zero and counts up to 383 on each probe so is equivalent to the channel number - but if switches had been used, the site number could have been different than the channel number). 
    * **sitePositions.npy**  ```[µm] (nChannels, 2)``` The x- and y-position of the site relative to the face of the probe (where the first column is across the face of the probe laterally and the second is the position along the length of the probe; the sites nearest the tip have second column=0). 
-* **clusters.** A collection of spikes considered to arise from 
-   * **_phy_annotation.npy** : 
-   * **depths.npy** : 
-   * **originalIDs.npy** : 
-   * **peakChannel.npy** : 
-   * **probes.npy** : 
-   * **templateWaveformChans.npy** : 
-   * **templateWaveforms.npy** : 
-   * **waveformDuration.npy** : 
+* **clusters.** A collection of spikes to be analyzed together. They are considered to arise from a single neuron except where annotated otherwise. 
+   * **_phy_annotation.npy** ```[enumerated type] (nClusters)``` 0 = noise (these are already excluded and don't appear in this dataset at all); 1 = MUA (i.e. presumed to contain spikes from multiple neurons; these are not analyzed in any analyses in the paper); 2 = Good (manually labeled); 3 = Unsorted. In this dataset 'Good' was applied in a few but not all datasets to included neurons, so in general the neurons with _phy_annotation>=2 are the ones that should be included. 
+   * **depths.npy** ```[µm] (nClusters)``` The position of the center of mass of the template of the cluster, relative to the probe. The deepest channel on the probe is depth=0, and the most superficial is depth=3820. 
+   * **originalIDs.npy** ```[integer] (nClusters)``` The ID number of the cluster as it was during the original manual sorting in Phy. Can be ignored here. 
+   * **peakChannel.npy** ```[integer] (nClusters)``` The channel number of the location of the peak of the cluster's waveform. 
+   * **probes.npy** ```[integer] (nClusters)``` The probe on which the cluster was detected.
+   * **templateWaveformChans.npy** ```[integer] (nClusters,50)``` The indices of the top 50 channels for this neuron's waveform, by amplitude.
+   * **templateWaveforms.npy** ```[arb units] (nClusters,82,50)``` The template waveform shapes (across 82 time samples at 30kHz) on the top 50 channels, by amplitude. This dataset is to be considered together with templateWaveformChans. From the two of these, you can construct a full matrix of size ```(nClusters,82,384)``` of the template shapes across all channels. 
+   * **waveformDuration.npy** ```[s] (nClusters)``` The trough-to-peak duration of the waveform on the peak channel. 
 * **probes.** A Neuropixels probe that was inserted in the brain during this session. 
    * **description.tsv** ```(nProbes)``` Will always be 'Neuropixels Phase3A opt3' here. See neuropix.cortexlab.net for details about this nomenclature if required. 
    * **insertion.tsv** ```(nProbes,6)``` comprising the elements below. See [the documentation here](https://github.com/cortex-lab/alyx-matlab/blob/master/alyxEphys/alyxLocationFromInsertion.m) for definitions of these.
