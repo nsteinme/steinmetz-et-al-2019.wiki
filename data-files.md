@@ -30,8 +30,8 @@ Here units are given in square brackets and file sizes in parentheses, e.g. ```[
 * **eye.** Features extracted from the video of the right eye. 
    * **area.npy** : ```[arb. units] (nFrames)``` The area of the pupil extracted with DeepLabCut. Note that it is relatively very small during the discrimination task and during the passive replay because the three screens are medium-grey at this time and black elsewhere - so the much brighter overall luminance levels lead to relatively constricted pupils. 
    * **blink.npy** : ```[logical] (nFrames)``` Times when a blink was detected, to be excluded from analysis. 
-   * **timestamps.npy** 
-   * **xyPos.npy** : ```[arb. units] (nFrames,2)``` The 2D position of the center of the pupil in the video frame. This is not registered to degrees visual angle, but could be used to detect saccades or other changes in eye position. 
+   * **xyPos.npy** : ```[arb. units] (nFrames,2)``` The 2D position of the center of the pupil in the video frame. This is not registered to degrees visual angle, but could be used to detect saccades or other changes in eye position.
+   * **timestamps.npy**  
 * **face.** Features extracted from the video of the frontal aspect of the subject, including the subject's face and forearms. 
    * **motionEnergy.npy** : ```[arb. units] (nFrames)``` The integrated motion energy across the whole frame, i.e. ```sum( (thisFrame-lastFrame)^2 )```. Some smoothing is applied before this operation. 
    * **timestamps.npy**
@@ -42,13 +42,12 @@ Here units are given in square brackets and file sizes in parentheses, e.g. ```[
    * **times.npy** ```(nLicks)```
 * **spontaneous.** Intervals of sufficient duration when nothing else is going on (no task or stimulus presentation) 
    * **intervals.npy** ```(nSpontaneousIntervals, 2)```
-* wheel.
-   * position.npy : 
-   * timestamps.npy : 
-* wheelMoves.
-   * intervals.npy : 
-   * type.npy (nDetectedMoves) : -1 for left, 0 
-
+* **wheel.** The position reading of the rotary encoder attached to the rubber wheel that the mouse pushes left and right with his forelimbs. 
+   * **position.npy** : ```[encoder ticks] (nSamples)``` The wheel has radius 31 mm and 1440 ticks per revolution, so multiply by ```2*pi*r/tpr```=0.135 to convert to millimeters. Positive velocity (increasing numbers) correspond to clockwise turns (if looking at the wheel from behind the mouse), i.e. turns that are in the correct direction for stimuli presented to the left. Likewise negative velocity corresponds to right choices. 
+   * **timestamps.npy** 
+* **wheelMoves.** Detected wheel movements
+   * **type.npy** ```[enumerated type] (nDetectedMoves)``` : 0 for 'flinches' or otherwise unclassified movements, 1 for left/clockwise turns, 2 for right/counter-clockwise turns (where again "left" means "would be the correct direction for a stimulus presented on the left). 
+   * **intervals.npy** ```(nDetectedMoves, 2)```
 
 
 ### Visual discrimination task
