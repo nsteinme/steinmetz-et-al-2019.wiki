@@ -4,7 +4,7 @@
 If you downloaded the files as one big zip file, you will extract that zip file to get "allData.tar", extract that tar file to get individual .tar files for each recording, and then extract each of these. It is convenient to do this last step using WinRAR in Windows by selecting all, right-clicking on one of them, and choosing "extract each to separate folder". 
 
 ### File naming
-Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So ```spikes.times``` and ```spikes.clusters``` give two properties of the "spikes" object, and each have one entry for each spike. In rare cases an underscore in the property name is used to indicate a sub-property, e.g. ```trials.visualStim_contrastLeft```.
+Files are named using the "ALF" naming convention, which you can read about in detail [here](https://ibllib.readthedocs.io/en/latest/04_reference.html#alf). The main point is that each file contains a "property" of an "object", and the file name is objectName.propertyName.extension. The properties of a given object share the same number of ```n``` data elements (specifically, the same number of rows). So ```spikes.times``` and ```spikes.clusters``` give two properties of the ```spikes``` object, and each have one entry for each spike. In rare cases an underscore in the property name is used to indicate a sub-property, e.g. ```trials.visualStim_contrastLeft```.
 
 ### Files about timing
 The only files with special content relate to timing: ```.times```, ```.intervals```, and ```.timestamps```. These contain:
@@ -24,7 +24,7 @@ Mj2 are video files in the Motion JPEG 2000 codec. In matlab they can be read wi
 
 ## File contents
 
-Here units (which are SI when applicable) are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. 
+Here units (which are SI when applicable) are given in square brackets and file sizes in parentheses, e.g. ```[mm^2] (nFrames, 2)``` would be a property with two values for each of ```nFrames```, and in units of millimeters squared. All times are in ```[s]```. 
 
 ### Behavioral data
 * **eye.** Features extracted from the video of the right eye. 
@@ -64,22 +64,22 @@ Here units (which are SI when applicable) are given in square brackets and file 
    * **visualStim_times.npy** ```(nTrials)``` 
    * **intervals.npy** ```(nTrials,2)``` 
 
-### Receptive field mapping task 
-* sparseNoise.
-   * positions.npy : 
-   * times.npy : 
+### Receptive field mapping 'task'
+* **sparseNoise.** White squares shown on the screen with randomized positions and timing - see manuscript Methods. 
+   * **positions.npy** ```[degrees visual angle] (nStimuli, 2)``` The altitude (first column) and azimuth (second column) of the square.
+   * **times.npy** ```(nStimuli)```
 
-### Passive stimulus replay task
-* passiveBeeps. 
-   * times.npy : 
-* passiveValveClick. 
-   * times.npy : 
-* passiveVisual. 
-   * contrastLeft.npy : 
-   * contrastRight.npy : 
-   * times.npy : 
-* passiveWhiteNoise. : 
-   * times.npy : 
+### Passive stimulus replay 'task'
+* **passiveBeeps.** Auditory tones of the same frequency as the auditory tone cue in the task. 
+   * **times.npy** ```(nBeeps)```
+* **passiveValveClick.** Opening of the reward valve, but with a clamp in place such that no water flows. Therefore the auditory sound of the valve is heard, but no water reward is obtained.  
+   * **times.npy** ```(nClicks)``` 
+* **passiveVisual.** Gratings of the same size, spatial freq, position, etc as during the discrimination task. 
+   * **contrastLeft.npy** ```[proportion contrast] (nGratings)```
+   * **contrastRight.npy** ```[proportion contrast] (nGratings)``` 
+   * **times.npy** ```(nGratings)``` 
+* **passiveWhiteNoise.** The sound that accompanies and incorrect response during the discrimination task. 
+   * **times.npy** ```(nBursts)``` 
 
 ### Neural data
 
